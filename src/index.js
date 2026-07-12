@@ -1,0 +1,18 @@
+const express = require("express");
+
+const { livrosRouter } = require("./routes/livros");
+const { conectarDb } = require("./db/conexao");
+const { logMiddleware } = require("./middlewares/log");
+
+const PORT = 3000;
+
+conectarDb();
+const servidor = express();
+
+servidor.use(logMiddleware);
+
+servidor.use("/livros", livrosRouter);
+
+servidor.listen(PORT, () => {
+  console.log(`Servidor iniciado na porta ${PORT}`);
+});
