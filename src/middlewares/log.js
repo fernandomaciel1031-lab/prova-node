@@ -1,9 +1,18 @@
-function logMiddleware(req, res, next) {
-  console.log(`${req.method} ${req.url} --- ${new Date().toLocaleString()}`);
+const SENHA = "2911";
 
-  next();
+function autenticar(req, res, next) {
+
+    const token = req.headers.authorization;
+
+    if (!token || token !== SENHA) {
+        return res.status(401).json({
+            mensagem: "Não autorizado."
+        });
+    }
+
+    next();
 }
 
 module.exports = {
-  logMiddleware,
+    autenticar
 };

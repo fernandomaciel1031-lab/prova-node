@@ -6,7 +6,6 @@ async function conectarDb() {
     filename: "./src/db/biblioteca.db",
     driver: sqlite3.Database,
   });
-
   return db;
 }
 
